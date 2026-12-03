@@ -12,6 +12,9 @@ repository = "https://github.com/agalakhov/packed-font"
 edition = "2024"
 include = ["examples/*", "src/*", "LICENSE", "README.md"]
 
+[features]
+async = []
+
 [dependencies]
 bytemuck = { version = "1.25.0", features = ["derive"] }
 embedded-graphics = "0.8.2"

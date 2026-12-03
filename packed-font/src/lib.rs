@@ -14,6 +14,11 @@ use embedded_graphics::{
     primitives::Rectangle,
 };
 
+#[cfg(feature = "async")]
+mod asyncs;
+#[cfg(feature = "async")]
+pub use asyncs::*;
+
 use self::unpack::Unpacker;
 
 pub use packed_font_derive::packed_font;
