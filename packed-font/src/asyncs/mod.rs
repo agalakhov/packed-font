@@ -1,5 +1,10 @@
 //! Async interface.
 
+#[cfg(feature = "buffered")]
+pub mod buffered;
+#[cfg(feature = "lcd-async")]
+mod lcd_async;
+
 use crate::{CharacterStyle, UnpackStyle};
 use embedded_graphics::{
     prelude::*,
@@ -21,7 +26,7 @@ pub trait AsyncTextRenderer {
     type Color: Copy;
     type Error;
 
-    fn limits(&self) -> Rectangle {
+    fn window_rectangle(&self) -> Rectangle {
         Rectangle::new(
             Point::new(i32::MIN, i32::MIN),
             Size::new(u32::MAX, u32::MAX),
@@ -36,15 +41,15 @@ pub trait AsyncTextRenderer {
         S: UnpackStyle<Color = Self::Color> + CharColorizer,
     {
         async move {
-            let limits = self.limits();
-            self.display_with_limits(text, limits).await
+            let limits = self.window_rectangle();
+            self.display_within_window(text, limits).await
         }
     }
 
-    fn display_with_limits<S>(
+    fn display_within_window<S>(
         &mut self,
         text: &mut Text<'_, CharacterStyle<'_, S>>,
-        limits: Rectangle,
+        window: Rectangle,
     ) -> impl Future<Output = Result<Rectangle, Self::Error>>
     where
         S: UnpackStyle<Color = Self::Color> + CharColorizer;

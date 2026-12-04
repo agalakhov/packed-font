@@ -8,7 +8,7 @@ use embedded_graphics::{
 };
 use embedded_graphics_simulator::{OutputSettingsBuilder, SimulatorDisplay, Window};
 
-const FONT: PackedFont = packed_font!("/home/agalakhov/.local/share/fonts/din1451alt.ttf", 76);
+const FONT: PackedFont = packed_font!("/home/agalakhov/.local/share/fonts/TGL 0-16.ttf", 36);
 
 fn main() {
     let mut display = SimulatorDisplay::<Rgb565>::new(Size::new(284, 76));
@@ -24,7 +24,7 @@ fn main() {
     };
 
     Text::with_text_style(
-        "{A}{B} 27°C",
+        "Zutritt verboten!",
         Point::new(142, 38),
         style,
         TextStyleBuilder::new()
@@ -35,6 +35,6 @@ fn main() {
     .draw(&mut display)
     .expect("Error rendering text");
 
-    let output_settings = OutputSettingsBuilder::new().scale(4).build();
+    let output_settings = OutputSettingsBuilder::new().scale(8).build();
     Window::new("Two color demo", &output_settings).show_static(&display);
 }
