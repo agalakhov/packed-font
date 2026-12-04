@@ -1,13 +1,13 @@
 [package]
 name = "packed-font"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compile-time font rasterizer and packer for embedded systems"
 categories = ["embedded", "graphics", "no-std"]
 keywords = ["embedded", "graphics", "font", "no_std", "truetype"]
 authors = ["Alexey Galakhov <agalakhov@gmail.com>"]
 license = "MIT"
 homepage = "https://github.com/agalakhov/packed-font"
-documentation = "https://docs.rs/packed-font/0.1.0"
+documentation = "https://docs.rs/packed-font/0.2.0"
 repository = "https://github.com/agalakhov/packed-font"
 edition = "2024"
 include = ["examples/*", "src/*", "LICENSE", "README.md"]
